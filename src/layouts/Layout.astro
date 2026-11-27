@@ -34,7 +34,11 @@ const pageTitle = title
   ? `${title} · ${SITE.name}`
   : `${SITE.name} — ${SITE.tagline}`;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+// Astro's file build uses .html paths, while Cloudflare serves extensionless URLs.
+const canonicalPath = Astro.url.pathname === '/index.html'
+  ? '/'
+  : Astro.url.pathname.replace(/\.html$/, '');
+const canonical = new URL(canonicalPath, Astro.site ?? SITE.url).href;
 const ogImageUrl = new URL(image, Astro.site ?? SITE.url).href;
 const keywordList = keywords.join(', ');
 ---
