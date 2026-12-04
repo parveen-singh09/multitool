@@ -2,9 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { categories, toolsByCategory } from '../data/tools';
+import { categories, toolsByCategory, getTool } from '../data/tools';
 import { SITE } from '../data/site';
 import ArchiveConvert from '../components/ArchiveConvert.astro';
+import ToolCard from '../components/ToolCard.astro';
+
+// Priority tools we push for indexing — a direct link from the homepage (the
+// site's highest-authority page) is the strongest internal signal we control.
+// Keep this list in sync with the GSC "Request Indexing" batch.
+const POPULAR_SLUGS = [
+  'heic-to-jpg', 'pdf-to-word', 'webp-to-png', 'cr2-to-jpg', 'nef-to-jpg',
+  'mobi-to-epub', 'xlsx-to-csv', 'video-to-gif', 'word-counter', 'qr-code-generator',
+  'image-compressor', 'json-formatter', 'bmi-calculator', 'age-calculator', 'hex-to-rgb',
+  'password-generator', 'squaredle-solver', 'aft-calculator', 'discord-time-converter', 'pdf-merge',
+];
+const popularTools = POPULAR_SLUGS.map((s) => getTool(s)).filter((t): t is NonNullable<typeof t> => t !== undefined);
 
 const ANY_TARGETS = [
   'pdf', 'docx', 'doc', 'odt', 'rtf', 'txt', 'html',
@@ -162,7 +174,22 @@ const twemojiUrl = (emoji: string): string => {
       </div>
     </section>
 
-    
+
+    <section class="container-page py-16">
+      <div class="mb-10 flex flex-col gap-2">
+        <span class="eyebrow text-primary-hover">Most used</span>
+        <h2 class="display-md text-ink">Popular tools</h2>
+        <p class="mt-2 max-w-xl text-lg leading-relaxed text-ink-muted">
+          The tools people reach for most — jump straight in.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {popularTools.map((tool) => <ToolCard tool={tool} />)}
+      </div>
+    </section>
+
+
     <section class="container-page py-16">
       <div class="rounded-xl border border-hairline bg-surface-1 p-6 md:p-10">
         <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
